@@ -254,24 +254,6 @@ pub fn read_config_file(path: &Path) -> Result<Option<Config>, AppError> {
         .map_err(|error| AppError::config(format!("invalid config at {}: {error}", path.display())))
 }
 
-pub fn load_config(dir: &Path) -> Result<Config, AppError> {
-    let path = config_path(dir);
-    let config = read_config_file(&path)
-        .map_err(|error| {
-            let message = error.message.clone();
-            if message.starts_with("invalid config at ") {
-                AppError::config(format!("{message}; run `auth` first"))
-            } else {
-                error
-            }
-        })?
-        .ok_or_else(|| {
-            AppError::config(format!("config not found at {}; run `auth` first", path.display()))
-        })?;
-
-    validate_config(config, &path)
-}
-
 /// Validate the required Withings settings after parsing the config file.
 pub fn validate_config(config: Config, path: &Path) -> Result<Config, AppError> {
     if config.withings.client_id.trim().is_empty()

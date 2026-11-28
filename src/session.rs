@@ -23,10 +23,6 @@ impl Session {
     pub fn tokens(&self) -> &config::Tokens {
         &self.tokens
     }
-    pub fn tokens_mut(&mut self) -> &mut config::Tokens {
-        &mut self.tokens
-    }
-
     pub fn replace(&mut self, replace: impl FnOnce(&mut config::Tokens)) {
         replace(&mut self.tokens);
     }

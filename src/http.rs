@@ -175,10 +175,6 @@ impl HttpClient {
         join(&self.base.withings_api, path)
     }
 
-    pub fn garmin_sso_url(&self, path: &str) -> String {
-        join(&self.base.garmin_sso, path)
-    }
-
     pub fn garmin_diauth_url(&self, path: &str) -> String {
         join(&self.base.garmin_diauth, path)
     }

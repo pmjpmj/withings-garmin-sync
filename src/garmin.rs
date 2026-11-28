@@ -122,12 +122,6 @@ pub fn refresh_form(client_id: &str, refresh_token: &str) -> Vec<(String, String
     ]
 }
 
-pub fn basic_auth_header(client_id: &str) -> String {
-    use base64::Engine;
-    let encoded = base64::engine::general_purpose::STANDARD.encode(format!("{client_id}:"));
-    format!("Basic {encoded}")
-}
-
 // --------------------------------------------------------------------------
 // Write endpoints (ticket 07)
 // --------------------------------------------------------------------------
@@ -577,17 +571,6 @@ mod tests {
                 ("client_id".into(), "CID".into()),
                 ("refresh_token".into(), "RT".into()),
             ]
-        );
-    }
-
-    #[test]
-    fn basic_auth_header_is_base64_of_client_id_colon() {
-        use base64::Engine;
-        let expected = base64::engine::general_purpose::STANDARD
-            .encode("GARMIN_CONNECT_MOBILE_ANDROID_DI_2025Q2:");
-        assert_eq!(
-            basic_auth_header("GARMIN_CONNECT_MOBILE_ANDROID_DI_2025Q2"),
-            format!("Basic {expected}")
         );
     }
 
