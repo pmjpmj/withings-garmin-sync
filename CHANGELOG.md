@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.1](https://github.com/pmjpmj/withings-garmin-sync/compare/v0.2.0...v0.2.1) - 2026-11-28
+
+### Other
+
+- split binary application modules ([#17](https://github.com/pmjpmj/withings-garmin-sync/pull/17))
+- remove unused public APIs ([#15](https://github.com/pmjpmj/withings-garmin-sync/pull/15))
+
 ## [0.2.0](https://github.com/pmjpmj/withings-garmin-sync/compare/v0.1.10...v0.2.0) - 2026-11-28
 
 ### Added
