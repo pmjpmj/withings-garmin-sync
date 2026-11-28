@@ -9,10 +9,6 @@ license = "MIT OR Apache-2.0"
 name = "withings-garmin-sync"
 path = "src/main.rs"
 
-[lib]
-name = "withings_garmin_sync"
-path = "src/lib.rs"
-
 [dependencies]
 base64 = "0.23.1"
 chrono = "0.4.45"
